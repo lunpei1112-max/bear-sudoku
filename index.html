@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#EFDDBB">
-<title>🐻哥數獨 v2.10</title>
+<title>🐻哥數獨 v2.11</title>
+<meta name="description" content="可愛小熊風數獨：闖關、每日一題、變形數獨。免註冊，點開就能玩。"><meta property="og:type" content="website"><meta property="og:title" content="🐻哥數獨"><meta property="og:description" content="可愛小熊風數獨：闖關、每日一題、變形數獨。免註冊，點開就能玩。"><meta property="og:url" content="https://lunpei1112-max.github.io/bear-sudoku/"><meta property="og:image" content="https://lunpei1112-max.github.io/bear-sudoku/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -380,7 +382,7 @@ if(typeof module!=="undefined")module.exports=BANK;
 <script>
 "use strict";
 (function(){
-const S=Sudoku, L=S.LEVELS, VER="v2.10", DATE="2026-12-30", KEY="bearSudoku.v1";
+const S=Sudoku, L=S.LEVELS, VER="v2.11", DATE="2026-12-30", KEY="bearSudoku.v1";
 /* 道具：蜂蜜罐累積到門檻就解鎖（不扣除）。舊版已解鎖的門檻不變 */
 const C='stroke="#6E3F1E" stroke-width="2"';
 const paw='<ellipse cx="164" cy="158" rx="15" ry="12" fill="#C98A4F" stroke="#9A6432" stroke-width="2"/>';
@@ -728,7 +730,7 @@ const views={
  ask(){return `<div class="bearbox">${bear(D.wear)}</div><div class="card"><p>上一局還沒完成，開新局會放棄它。要開新局嗎？</p></div><button class="primary" data-a="resume">繼續上一局</button><button data-a="sure">放棄上一局，開新局</button>`;},
  home(){const g=D.game,news=D.seenVer!==VER;return `<h1>🐻哥數獨<small>${VER}</small></h1><div class="medal">${bear(D.wear,"🐻哥")}</div>
  <button class="about c-rose" data-a="about">${ic("paw")}先讀我：關於這個 App</button>
- ${news?`<div class="card"><b>v2.10 新功能</b><p>匿名意見回饋、離線也能玩、紀錄可匯出匯入、🐻哥解題時會幫你加油、今日任務、節日限定道具、新手教學。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
+ ${news?`<div class="card"><b>v2.11 新功能</b><p>分享網址會顯示熊哥預覽卡片。匿名意見回饋、離線也能玩、紀錄可匯出匯入、🐻哥解題時會幫你加油、今日任務、節日限定道具、新手教學。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
  <button class="c-coral" data-a="daily">${ic("cal")}每日一題${D.daily[day(0)]?"（今天已完成）":""}${streak()?"・連續 "+streak()+" 天":""}</button>
  <div class="row"><button class="big c-navy" data-a="zone" data-i="std">${ic("cup")}正式賽區<span>標準高難度</span></button><button class="big c-teal" data-a="zone" data-i="var">${ic("swap")}變形區<span>對角線・不規則・奇偶</span></button></div>
  <button class="c-gold" data-a="honor">${ic("crown")}自律榮譽榜・${title()}</button>
@@ -781,7 +783,7 @@ const views={
   <h3>離線與搬家</h3><ul><li>開過一次之後，沒網路也能玩（GitHub 網址版）。</li><li>換手機或換網址，到「設定」匯出、匯入紀錄。</li></ul>
   <h3>四種難度</h3><ul><li>幼熊：題目多，適合第一次玩。</li><li>小熊：逐格推理就能解。</li><li>大熊：需要排除法或數對。</li><li>熊王：題目更燒腦，推理步驟更多。</li></ul>
   <h3>各區怎麼玩</h3><ul><li>每日一題：同一天大家同一題，可用提示。</li><li>正式賽區：標準高難度。</li><li>變形區：對角線、不規則宮、奇偶。</li><li>正式賽區和變形區不給提示、不限時、記最速。切出畫面的那一次不列榮譽榜。</li><li>練功區：有提示；每個難度闖關 100 關，分 5 章依序前進。</li></ul><p>本遊戲題目為自製的比賽風格題，與世界數獨錦標賽官方無關。</p>
-  <h3>隱私</h3><p>不需要帳號、不蒐集資料、沒有後端。紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料、換手機或換瀏覽器前，請先匯出備份。</p>
+  <h3>隱私</h3><p>不需要帳號、不蒐集資料、沒有後端（您主動填寫的匿名回饋除外）。紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料、換手機或換瀏覽器前，請先匯出備份。</p>
   <p>版本 ${VER}（${DATE}）</p></div><button class="primary" data-a="home">開始玩</button><button data-a="guide">看新手教學</button>${feedback()}`;},
  teach(){return top("解題技巧")+`<div class="card"><p><span class="key" style="background:#E9B640"></span>金色：關鍵格　<span class="key" style="background:#CFDDAE"></span>綠色：判斷依據　<span class="key" style="background:#F2C2B3"></span>紅色：可以刪掉</p></div>`+TEACH.map(([lv,l])=>`<div class="divider serif">${lv}</div>`+l.map((t,k)=>`<div class="card tech t-${t[2]}" data-g="${lv}"><h3>${ic("paw")}${t[0]}</h3><p>${mark(t[1],t[2])}</p>${fig(FIG[t[2]])}</div>`).join("")).join("")+`<button class="primary" data-a="cubgo">去幼熊練習</button>`;},
  records(){const best=L.map((l,i)=>{const r=D.records.filter(x=>x.l===i);return `<p class="rec r${i}">${l.name}：過關 ${r.length} 次，最快 ${r.length?fmt(Math.min(...r.map(x=>x.t))):"尚無"}</p>`;}).join("");

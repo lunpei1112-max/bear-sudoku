@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#EFDDBB">
-<title>🐻哥數獨 v2.8</title>
+<title>🐻哥數獨 v2.10</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -103,6 +103,11 @@ button.ch.done{box-shadow:inset 0 0 0 3px #FFE9A8,0 0 0 2px #A87A14,0 3px 0 #8A6
 button.tab,button.item{background:linear-gradient(160deg,hsl(var(--h) var(--s) 90%),hsl(var(--h) var(--s) 73%));color:hsl(var(--h) 75% 13%);border-color:hsl(var(--h) 45% 40%)}
 button.tab.on{background:linear-gradient(160deg,hsl(var(--h) var(--s) 40%),hsl(var(--h) var(--s) 24%));color:#FFF6DD}
 button.item.on{box-shadow:inset 0 0 0 3px #FFE9A8,0 0 0 3px #A87A14,0 3px 0 #8A6410}
+.tasks p{display:flex;justify-content:space-between;margin:0;gap:8px}.tasks p span{margin-left:auto;white-space:nowrap}.tasks p.ok{color:#2F6B1F;font-weight:700}
+.fest{text-align:center;margin:0;padding:8px;border-radius:12px;background:linear-gradient(160deg,#FFE3DC,#F4B0A4);color:#5A1410;font-weight:700}
+.buddy{display:flex;align-items:center;gap:8px;justify-content:center}.buddy svg{width:64px;height:59px;flex:none}.buddy .msg{margin:0;background:#FCF1D8;border:1px solid var(--gold);border-radius:14px;padding:8px 14px}.buddy.yay svg{animation:hop .5s ease-in-out 2}@keyframes hop{50%{transform:translateY(-10px) rotate(-8deg)}}
+textarea#code{width:100%;min-height:80px;box-sizing:border-box}.linkbtn{display:block;text-align:center;padding:14px;border-radius:16px;border:1px solid var(--gold);background:#F3DFB4;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.buddy.yay svg{animation:none}}
 </style>
 </head>
 <body>
@@ -375,7 +380,7 @@ if(typeof module!=="undefined")module.exports=BANK;
 <script>
 "use strict";
 (function(){
-const S=Sudoku, L=S.LEVELS, VER="v2.8", DATE="2026-12-30", KEY="bearSudoku.v1";
+const S=Sudoku, L=S.LEVELS, VER="v2.10", DATE="2026-12-30", KEY="bearSudoku.v1";
 /* 道具：蜂蜜罐累積到門檻就解鎖（不扣除）。舊版已解鎖的門檻不變 */
 const C='stroke="#6E3F1E" stroke-width="2"';
 const paw='<ellipse cx="164" cy="158" rx="15" ry="12" fill="#C98A4F" stroke="#9A6432" stroke-width="2"/>';
@@ -421,16 +426,51 @@ const SETS=[["紳士下午茶",{hat:"",glasses:"mono",outfit:"tux",hand:"pot",bo
  ["星空魔法",{hat:"wizard",glasses:"round",outfit:"cape",hand:"wand",bg:"stars",board:"night"}],
  ["音樂會",{hat:"phones",glasses:"heart",outfit:"bow",hand:"guitar",bg:"forest",board:"sakura"}],
  ["皇家熊王",{hat:"crown",glasses:"",outfit:"cape",hand:"trophy",bg:"palace",board:"gold",ink:"rose"}]];
+/* 節日限定：期間內解出任一題就永久收藏（農曆節日已換算成國曆） */
+const FEST=[["newyear","元旦",[["12-30","01-05"]]],["xmas","聖誕節",[["12-18","01-02"]]],
+ ["cny","春節",[["2027-02-03","2027-02-20"],["2028-01-23","2028-02-09"],["2029-02-10","2029-02-27"]]],
+ ["duanwu","端午節",[["2027-06-04","2027-06-14"],["2028-05-23","2028-06-02"],["2029-06-11","2029-06-21"]]],
+ ["moon","中秋節",[["2027-09-10","2027-09-20"],["2028-09-28","2028-10-08"],["2029-09-17","2029-09-27"]]]];
+const festOn=f=>{const t=day(0);return f[2].some(([a,b])=>{const x=a.length===5?t.slice(5):t;return a<=b?x>=a&&x<=b:x>=a||x<=b;});};
+const FI=(slot,id,name,fest,svg)=>{const e=[id,name,0,svg];e.fest=fest;ITEMS[slot].push(e);};
+FI("bg","fireworks","元旦煙火","newyear",bgc("#1F2A52")+[[30,34,"#FFD35C"],[170,28,"#FF8FA3"],[178,104,"#7FD3E6"],[20,110,"#B6F27A"]].map(([x,y,c])=>spark(x,y,17,c)+spark(x+18,y+14,5,c)+spark(x-14,y+17,4,c)).join(""));
+FI("hat","santa","聖誕帽","xmas",`<path d="M56 36Q70-6 120 2q36 8 40 46-22-20-38-18l22 6z" fill="#C0392B" ${C}/><rect x="50" y="30" width="100" height="14" rx="7" fill="#fff" ${C}/><circle cx="159" cy="50" r="10" fill="#fff" ${C}/>`);
+FI("hand","redbag","新春紅包","cny",`<rect x="148" y="102" width="40" height="52" rx="4" fill="#C62F23" ${C}/><path d="M148 106l20 16 20-16" fill="none" stroke="#FFD35C" stroke-width="2"/><circle cx="168" cy="134" r="11" fill="#FFD35C"/><text x="168" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#8E2A20">福</text>`+paw);
+FI("hand","zongzi","端午粽子","duanwu",`<path d="M167 100l27 48q-27 14-54 0z" fill="#6F8F3A" ${C}/><path d="M151 129q16 8 33 0M167 100v54" stroke="#F4E3B0" stroke-width="3" fill="none"/>`+paw);
+FI("hat","rabbit","玉兔耳","moon",'<g fill="#FFF8F0" stroke="#B8A090" stroke-width="2"><ellipse cx="78" cy="18" rx="12" ry="28" transform="rotate(-14 78 18)"/><ellipse cx="122" cy="18" rx="12" ry="28" transform="rotate(14 122 18)"/></g><g fill="#F4B6A0"><ellipse cx="78" cy="18" rx="5" ry="19" transform="rotate(-14 78 18)"/><ellipse cx="122" cy="18" rx="5" ry="19" transform="rotate(14 122 18)"/></g>');
+const owned=k=>k.fest?!!D.fest[k.fest]:D.honey>=k[2];
+const TASKS=[["two","今天解出 2 題",t=>t.n>=2],["nohint","不靠提示解出 1 題",t=>t.nohint>0],["daily","完成今天的每日一題",t=>!!D.daily[day(0)]]];
+const today=()=>{if(D.tasks.day!==day(0))D.tasks={day:day(0),n:0,nohint:0,paid:{}};return D.tasks;};
+/* 匯出／匯入：匯入只會合併，不會讓現有紀錄變少 */
+const backup=()=>"BEAR1."+btoa(unescape(encodeURIComponent(JSON.stringify({honey:D.honey,done:D.done,best:D.best,daily:D.daily,records:D.records,fest:D.fest,wear:D.wear,pledge:D.pledge}))));
+function restore(code){
+ let x;try{const c=code.replace(/\s/g,"");if(!c.startsWith("BEAR1."))return false;x=JSON.parse(decodeURIComponent(escape(atob(c.slice(6)))));if(!x||typeof x!=="object"||!Array.isArray(x.done))return false;}catch(e){return false;}
+ const num=(v,max)=>Number.isFinite(v)&&v>=0?Math.min(Math.floor(v),max):0;
+ D.honey=Math.max(D.honey,num(x.honey,100000));
+ x.done.slice(0,4).forEach((d,l)=>Object.keys(d||{}).forEach(k=>{if(+k>=1&&+k<=TOTAL&&d[k])D.done[l][+k]=1;}));
+ Object.entries(x.best||{}).forEach(([k,v])=>{if(/^(std|diag|irreg|oe)-\d{1,3}$/.test(k)&&v&&(!D.best[k]||num(v.t,1e7)<D.best[k].t))D.best[k]={t:num(v.t,1e7),d:/^\d{4}-\d\d-\d\d$/.test(v.d)?v.d:day(0)};});
+ Object.entries(x.daily||{}).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&!D.daily[k])D.daily[k]={t:num(v.t,1e7),h:num(v.h,999)};});
+ const have=new Set(D.records.map(r=>[r.d,r.n,r.t,r.h].join("|")));
+ (Array.isArray(x.records)?x.records:[]).slice(0,200).forEach(r=>{if(!r)return;const c={d:String(r.d||"").replace(/[^\d\/\-.]/g,"").slice(0,12),n:String(r.n||"").replace(/[<>&"'`]/g,"").slice(0,30),l:[0,1,2,3].includes(r.l)?r.l:undefined,s:num(r.s,TOTAL),t:num(r.t,1e7),h:num(r.h,999)};const k=[c.d,c.n,c.t,c.h].join("|");if(!have.has(k)){have.add(k);D.records.push(c);}});
+ D.records=D.records.slice(0,200);
+ FEST.forEach(f=>{if(x.fest&&x.fest[f[0]])D.fest[f[0]]=1;});
+ SLOTS.forEach(([k])=>{const id=x.wear&&x.wear[k];if(!D.wear[k]&&ITEMS[k].some(e=>e[0]===id))D.wear[k]=id;});
+ D.pledge=D.pledge||x.pledge===true;D.seenAbout=true;save();return true;
+}
+/* 意見回饋表單網址（匿名 Google 表單）；空白時不顯示按鈕 */
+const FORM="https://forms.gle/77v3Ssvqa4MsedKz8";
+const feedback=()=>FORM?`<a class="linkbtn" href="${FORM}" target="_blank" rel="noopener">匿名意見回饋</a>`:"";
+const GUIDE=[["規則只有一句","每一橫排、直排、九宮格，1 到 9 各出現一次。","last"],["先點格子，再點數字","不確定就開「筆記」，把可能的數字先寫小字。","note"],["從只剩一個的下手","一格把看得到的數字劃掉，只剩一個就是答案。","single"],["卡住按「提示」","🐻哥會一步一步告訴你為什麼，練功區放心用。","only"]];
 const item=(slot,id)=>ITEMS[slot].find(x=>x[0]===id);
 const ALL=Object.values(ITEMS).flat();
-const fresh=()=>({check:true,sound:true,music:true,skin:0,honey:0,done:[{},{},{},{}],records:[],game:null,seenAbout:false,seenVer:"",cg:{},best:{},daily:{},pledge:false});
+const fresh=()=>({check:true,sound:true,music:true,skin:0,honey:0,tasks:{day:"",n:0,nohint:0,paid:{}},fest:{},done:[{},{},{},{}],records:[],game:null,seenAbout:false,seenVer:"",cg:{},best:{},daily:{},pledge:false});
 let D=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)D=Object.assign(fresh(),s);}catch(e){}
 const OLD={1:["outfit","bow"],2:["hat","straw"],3:["hat","phones"],4:["hat","crown"],5:["glasses","sun"],6:["outfit","scarf"]};
 if(!D.wear){D.wear={};if(OLD[D.skin])D.wear[OLD[D.skin][0]]=OLD[D.skin][1];}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
 const $=document.getElementById("app");
-let view="home",lv=0,sel=-1,noteMode=false,hintSteps=null,msg="",win=null,busy=false,pending=null,chap=null,zchap=0,slot="hat",cur=null,paused=false,zone="std",vtab="diag",shareText="";
+let view="home",lv=0,sel=-1,noteMode=false,hintSteps=null,msg="",win=null,busy=false,pending=null,chap=null,zchap=0,slot="hat",cur=null,paused=false,zone="std",vtab="diag",shareText="",cheer="",gs=0,note="";
 
 function bear(w,label){
  const art=k=>w[k]&&item(k,w[k])?item(k,w[k])[3]:"";
@@ -597,11 +637,12 @@ function start(level,stage,sure){
   busy=false;save();sel=-1;noteMode=false;hintSteps=null;go("game");
  },40);
 }
-function go(v){view=v;msg="";shareText="";if(v!=="game")hintSteps=null;render();window.scrollTo(0,0);}
+function go(v){cheer="";note="";view=v;msg="";shareText="";if(v!=="game")hintSteps=null;render();window.scrollTo(0,0);}
 
 function push(){const g=G();g.undo.push([g.val.join(""),g.notes.slice()]);if(g.undo.length>200)g.undo.shift();g.dirty=true;}
 function place(i,d){
  const g=G(); if(g.puz[i])return;
+ cheer="";
  if(noteMode){ if(g.val[i])return; push();g.notes[i]^=1<<(d-1);sfx("tap"); }
  else{
   push();
@@ -609,7 +650,9 @@ function place(i,d){
   else{
    g.val[i]=d;g.notes[i]=0;
    if(d===g.sol[i]||g.comp||!D.check){for(const p of S.PEERS[i])g.notes[p]&=~(1<<(d-1));}
-   if(D.check&&!g.comp&&d!==g.sol[i]){sfx("no");msg="這個數字不對，再想想看（不扣分）";}else{sfx(g.comp?"tap":"ok");msg="";}
+   if(D.check&&!g.comp&&d!==g.sol[i]){sfx("no");msg="這個數字不對，再想想看（不扣分）";}else{sfx(g.comp?"tap":"ok");msg="";
+    if(D.check&&!g.comp){const full=S.UNITS.some(u=>u.cells.includes(i)&&u.cells.every(c=>g.val[c]===g.sol[c]));
+     if(g.val.filter((v,c)=>v===d&&v===g.sol[c]).length===9)cheer="數字 "+d+" 全部到位！";else if(full)cheer="完成一組了，好棒！";}}
   }
  }
  hintSteps=null;save();finish();render();
@@ -625,10 +668,13 @@ function finish(){
  }else if(g.id){const d=g.id.slice(4);if(!D.daily[d]){h=3;D.daily[d]={t:g.time,h:g.hints};}note="每日一題完成，連續 "+streak()+" 天。";}
  else{h=L[g.level].honey;if(g.stage){const first=!D.done[g.level][g.stage];D.done[g.level][g.stage]=1;
   const k=(g.stage-1)/PER|0;if(first&&[...Array(PER)].every((_,j)=>D.done[g.level][k*PER+j+1])){h+=10;note="第 "+(k+1)+" 章「"+CH[k]+"」全部走完，加送 10 罐！";}}}
- D.honey+=h;
+ const T=today();T.n++;if(!g.comp&&g.hints===0||g.comp)T.nohint++;
+ const got=TASKS.filter(k=>!T.paid[k[0]]&&k[2](T));got.forEach(k=>T.paid[k[0]]=1);
+ const fests=FEST.filter(f=>festOn(f)&&!D.fest[f[0]]);fests.forEach(f=>D.fest[f[0]]=1);
+ D.honey+=h+got.length*5;
  D.records.unshift({d:new Date().toLocaleDateString("zh-TW"),n:label(g),l:g.id?undefined:g.level,s:g.stage,t:g.time,h:g.hints});
  D.records=D.records.slice(0,200);
- win={name:label(g),comp:g.comp,daily:!!g.id&&!g.comp,variant:g.variant,level:g.level,stage:g.stage,time:g.time,hints:g.hints,honey:h,note,clean:g.leaves===0,unlock:ALL.filter(k=>k[2]>before&&k[2]<=D.honey).map(k=>k[1])};
+ win={name:label(g),comp:g.comp,daily:!!g.id&&!g.comp,variant:g.variant,level:g.level,stage:g.stage,time:g.time,hints:g.hints,honey:h+got.length*5,tasks:got.map(k=>k[1]),note,clean:g.leaves===0,unlock:ALL.filter(k=>k.fest?fests.some(f=>f[0]===k.fest):k[2]>before&&k[2]<=D.honey).map(k=>k[1])};
  if(cur)delete D.cg[cur];else D.game=null;
  save();view="win";msg="";shareText="";sfx("win");
 }
@@ -682,10 +728,12 @@ const views={
  ask(){return `<div class="bearbox">${bear(D.wear)}</div><div class="card"><p>上一局還沒完成，開新局會放棄它。要開新局嗎？</p></div><button class="primary" data-a="resume">繼續上一局</button><button data-a="sure">放棄上一局，開新局</button>`;},
  home(){const g=D.game,news=D.seenVer!==VER;return `<h1>🐻哥數獨<small>${VER}</small></h1><div class="medal">${bear(D.wear,"🐻哥")}</div>
  <button class="about c-rose" data-a="about">${ic("paw")}先讀我：關於這個 App</button>
- ${news?`<div class="card"><b>v2.8 新功能</b><p>全新熊哥抱數獨盤 App 圖示。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
+ ${news?`<div class="card"><b>v2.10 新功能</b><p>匿名意見回饋、離線也能玩、紀錄可匯出匯入、🐻哥解題時會幫你加油、今日任務、節日限定道具、新手教學。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
  <button class="c-coral" data-a="daily">${ic("cal")}每日一題${D.daily[day(0)]?"（今天已完成）":""}${streak()?"・連續 "+streak()+" 天":""}</button>
  <div class="row"><button class="big c-navy" data-a="zone" data-i="std">${ic("cup")}正式賽區<span>標準高難度</span></button><button class="big c-teal" data-a="zone" data-i="var">${ic("swap")}變形區<span>對角線・不規則・奇偶</span></button></div>
  <button class="c-gold" data-a="honor">${ic("crown")}自律榮譽榜・${title()}</button>
+ ${FEST.filter(festOn).map(f=>`<p class="fest">🎉 ${f[1]}期間：解出任一題${D.fest[f[0]]?"（限定道具已收藏）":"，收藏限定道具"}</p>`).join("")}
+ <div class="card tasks"><b>今日任務</b>${TASKS.map(k=>{const ok=!!today().paid[k[0]];return `<p class="${ok?"ok":""}">${ok?"✅":"⬜"} ${k[1]}<span>+5 罐</span></p>`;}).join("")}</div>
  <div class="divider serif">練功區</div>
  <div class="grid2">${L.map((l,i)=>`<button class="big level c-l${i}" data-a="level" data-i="${i}">${levelBear(i)}${l.name}<span>${l.sub}</span></button>`).join("")}</div>
  ${g?`<button class="primary" data-a="resume">繼續上一局（${label(g)}）</button>`:""}
@@ -720,41 +768,44 @@ const views={
   return top(label(g),fmt(g.time))+(g.variant&&g.variant!=="std"?`<p class="msg">${RULE[g.variant]}</p>`:"")+'<div class="frame">'+board()+"</div>"+(g.comp?"":hintCard())+
   `<div class="tools"><button class="c-sky" data-a="undo" ${g.undo.length?"":"disabled"}>${ic("undo")}復原</button><button class="c-rose" data-a="erase">${ic("erase")}清除</button><button data-a="note" class="${noteMode?"on":""}" aria-pressed="${noteMode}">${ic("pen")}筆記 ${noteMode?"開":"關"}</button>${g.comp?`<button data-a="notesclr">${ic("list")}清筆記</button>`:`<button class="lv1" data-a="hint">${ic("bulb")}提示</button>`}</div>
   <div class="nums">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-a="num" data-i="${d}" aria-label="數字 ${d}">${d}<small>${D.check&&!g.comp?(left(d)>0?left(d):"✓"):""}</small></button>`).join("")}</div>
-  <p class="msg" aria-live="polite">${msg||(g.comp?(g.leaves?"本局不列入榮譽榜":"自律挑戰中"):"慢慢來，🐻哥陪你想")}</p>
+  <div class="buddy ${cheer?"yay":""}">${bear(D.wear,"🐻哥")}<p class="msg" aria-live="polite">${msg||cheer||(g.comp?(g.leaves?"本局不列入榮譽榜":"自律挑戰中"):"慢慢來，🐻哥陪你想")}</p></div>
   ${g.comp?"":`<button data-a="check">錯誤檢查：${D.check?"已開啟":"已關閉"}</button>`}`;},
  win(){const w=win;return `<h1>過關了！</h1><div class="bearbox dance">${bear(D.wear,"跳舞的🐻哥")}</div>
-  <div class="card"><p>${w.name}，用時 ${fmt(w.time)}${w.comp?"":"，看了 "+w.hints+" 次提示"}。</p>${w.note?`<p><b>${w.note}</b></p>`:""}<p>獲得蜂蜜罐 🍯 ×${w.honey}，目前共 ${D.honey} 罐。</p>${w.unlock.length?`<p><b>解鎖新造型：${w.unlock.join("、")}</b>（到「蜂蜜罐」更換）</p>`:""}</div>
+  <div class="card"><p>${w.name}，用時 ${fmt(w.time)}${w.comp?"":"，看了 "+w.hints+" 次提示"}。</p>${w.note?`<p><b>${w.note}</b></p>`:""}<p>獲得蜂蜜罐 🍯 ×${w.honey}，目前共 ${D.honey} 罐。</p>${w.tasks.length?`<p>完成任務：${w.tasks.join("、")}（每項 +5 罐）</p>`:""}${w.unlock.length?`<p><b>解鎖新造型：${w.unlock.join("、")}</b>（到「蜂蜜罐」更換）</p>`:""}</div>
   <button class="primary" data-a="sharewin">複製戰績，貼 LINE 下戰帖</button>${shareBox()}
   <button data-a="next">${w.comp?"回題目列表":w.daily?"看自律榮譽榜":w.stage?(w.stage<TOTAL?"下一關":"回闖關地圖"):"再來一題"}</button><button data-a="home">回首頁</button>`;},
  about(){return top("關於",VER)+`<div class="card"><h3>這是什麼</h3><p>🐻哥數獨是陪你慢慢想的數獨遊戲。提示不只給答案，還會告訴你為什麼。</p>
   <h3>規則</h3><p>每一橫排、每一直排、每個九宮格，都要剛好出現 1 到 9 各一次。</p>
-  <h3>怎麼玩</h3><ul><li>先點一個空格，再點下面的數字。</li><li>同一個數字再點一次就清掉。</li><li>開「筆記」可以記下可能的數字。</li><li>填錯會標紅，不扣分，也可以關掉檢查。</li><li>過關收集蜂蜜罐，解鎖🐻哥造型。</li></ul>
+  <h3>怎麼玩</h3><ul><li>先點一個空格，再點下面的數字。</li><li>同一個數字再點一次就清掉。</li><li>開「筆記」可以記下可能的數字。</li><li>填錯會標紅，不扣分，也可以關掉檢查。</li><li>過關收集蜂蜜罐，解鎖道具。</li></ul>
+  <h3>收藏與任務</h3><ul><li>蜂蜜罐：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，也有推薦套裝。</li><li>徽章：榮譽稱號、闖關章數、每日連續、變形專精，星星越多等級越高。</li><li>今日任務：每完成一項送 5 罐。</li><li>節日限定：元旦、春節、端午、中秋、聖誕期間解 1 題即可收藏。</li></ul>
+  <h3>離線與搬家</h3><ul><li>開過一次之後，沒網路也能玩（GitHub 網址版）。</li><li>換手機或換網址，到「設定」匯出、匯入紀錄。</li></ul>
   <h3>四種難度</h3><ul><li>幼熊：題目多，適合第一次玩。</li><li>小熊：逐格推理就能解。</li><li>大熊：需要排除法或數對。</li><li>熊王：題目更燒腦，推理步驟更多。</li></ul>
   <h3>各區怎麼玩</h3><ul><li>每日一題：同一天大家同一題，可用提示。</li><li>正式賽區：標準高難度。</li><li>變形區：對角線、不規則宮、奇偶。</li><li>正式賽區和變形區不給提示、不限時、記最速。切出畫面的那一次不列榮譽榜。</li><li>練功區：有提示；每個難度闖關 100 關，分 5 章依序前進。</li></ul><p>本遊戲題目為自製的比賽風格題，與世界數獨錦標賽官方無關。</p>
-  <h3>隱私</h3><p>不需要帳號、不蒐集資料、沒有後端。紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料、換手機或換瀏覽器，紀錄就不會跟著走。</p>
-  <p>版本 ${VER}（${DATE}）</p></div><button class="primary" data-a="home">開始玩</button>`;},
+  <h3>隱私</h3><p>不需要帳號、不蒐集資料、沒有後端。紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料、換手機或換瀏覽器前，請先匯出備份。</p>
+  <p>版本 ${VER}（${DATE}）</p></div><button class="primary" data-a="home">開始玩</button><button data-a="guide">看新手教學</button>${feedback()}`;},
  teach(){return top("解題技巧")+`<div class="card"><p><span class="key" style="background:#E9B640"></span>金色：關鍵格　<span class="key" style="background:#CFDDAE"></span>綠色：判斷依據　<span class="key" style="background:#F2C2B3"></span>紅色：可以刪掉</p></div>`+TEACH.map(([lv,l])=>`<div class="divider serif">${lv}</div>`+l.map((t,k)=>`<div class="card tech t-${t[2]}" data-g="${lv}"><h3>${ic("paw")}${t[0]}</h3><p>${mark(t[1],t[2])}</p>${fig(FIG[t[2]])}</div>`).join("")).join("")+`<button class="primary" data-a="cubgo">去幼熊練習</button>`;},
  records(){const best=L.map((l,i)=>{const r=D.records.filter(x=>x.l===i);return `<p class="rec r${i}">${l.name}：過關 ${r.length} 次，最快 ${r.length?fmt(Math.min(...r.map(x=>x.t))):"尚無"}</p>`;}).join("");
   return top("成績紀錄")+`<div class="card">${best}</div><div class="card">${D.records.length?D.records.slice(0,30).map(r=>`<p class="rec ${r.l===undefined?"rc":"r"+r.l}">${r.d}　${r.n||L[r.l].name+(r.s?"第 "+r.s+" 關":"隨機題")}　${fmt(r.t)}　提示 ${r.h}</p>`).join(""):"<p>還沒有紀錄，去解第一題吧。</p>"}</div>`;},
- skins(){const have=ALL.filter(k=>D.honey>=k[2]).length,next=ALL.filter(k=>D.honey<k[2]).sort((x,y)=>x[2]-y[2])[0];
-  const tabs=[...SLOTS,["set","套裝"]],state=(on,need)=>on?"使用中":D.honey>=need?"點我換上":"需要 "+need+" 罐";
+ skins(){const have=ALL.filter(owned).length,next=ALL.filter(k=>!k.fest&&D.honey<k[2]).sort((x,y)=>x[2]-y[2])[0];
+  const tabs=[...SLOTS,["set","套裝"]],state=(on,need,f)=>on?"使用中":f?(D.fest[f]?"點我換上":FEST.find(x=>x[0]===f)[1]+"期間解 1 題"):D.honey>=need?"點我換上":"需要 "+need+" 罐";
   const mini=w=>`<span class="bearbox mini">${bear(w)}</span>`;
   let body;
   if(slot==="set")body=SETS.map(([name,w],i)=>{const need=Math.max(...Object.entries(w).filter(e=>e[1]).map(([k,id])=>item(k,id)[2])),on=Object.keys(w).every(k=>(D.wear[k]||"")===w[k]);
     return `<button class="item s7 ${on?"on":""}" data-a="set" data-i="${i}" ${D.honey>=need?"":"disabled"}>${mini(w)}${name}<br><small>${state(on,need)}</small></button>`;}).join("");
   else body=[["","原味",0],...ITEMS[slot]].map(k=>{const on=(D.wear[slot]||"")===k[0];
     const pic=slot==="board"?`<span class="swatch" style="--c:${k[3]||"#FBF0D6"};--f:${k[4]||"#5F3316"}"></span>`:slot==="ink"?`<span class="inkpic" style="color:${k[3]||"#1B4A86"};font-family:${(k[4]||"Georgia").replace(/"/g,"'")}">123</span>`:mini({[slot]:k[0]});
-    return `<button class="item s${tabs.findIndex(t=>t[0]===slot)} ${on?"on":""}" data-a="wear" data-i="${k[0]}" ${D.honey>=k[2]?"":"disabled"}>${pic}${k[1]}<br><small>${state(on,k[2])}</small></button>`;}).join("");
+    return `<button class="item s${tabs.findIndex(t=>t[0]===slot)} ${on?"on":""}" data-a="wear" data-i="${k[0]}" ${owned(k)?"":"disabled"}>${pic}${k[1]}<br><small>${state(on,k[2],k.fest)}</small></button>`;}).join("");
   return top("蜂蜜罐",`🍯 ${D.honey}`)+`<div class="bearbox">${bear(D.wear,"目前的🐻哥")}</div><p class="msg">已收集 ${have}／${ALL.length} 件道具${next?"・再 "+(next[2]-D.honey)+" 罐解鎖「"+next[1]+"」":"・全部收齊！"}</p><div class="slots">${tabs.map(([k,n],j)=>`<button class="tab s${j} ${slot===k?"on":""}" data-a="slot" data-i="${k}" aria-pressed="${slot===k}">${n}</button>`).join("")}</div><div class="grid2">${body}</div>`;},
  settings(){const t=(k,n)=>`<button class="${{sound:"c-sky",music:"c-coral",check:"c-sage"}[k]}" data-a="toggle" data-i="${k}">${n}：${D[k]?"開":"關"}</button>`;
-  return top("設定")+t("sound","按鍵音效")+t("music","過關音樂")+t("check","錯誤檢查");}
+  return top("設定")+t("sound","按鍵音效")+t("music","過關音樂")+t("check","錯誤檢查")+`<div class="card"><h3>搬家：匯出／匯入紀錄</h3><p>換手機或換網址前，先在舊的地方匯出，再到新的地方貼上匯入。匯入只會合併，不會讓現有紀錄變少。解到一半的題目不會搬過去。</p><button class="c-sky" data-a="export">匯出並複製備份碼</button><textarea id="code" aria-label="備份碼" placeholder="要匯入時，把備份碼貼在這裡">${shareText}</textarea><button class="c-amber" data-a="import">匯入</button><p class="msg" aria-live="polite">${note}</p></div>`+feedback();},
+ guide(){const k=GUIDE[gs];return `<h1>新手教學</h1><div class="bearbox">${bear(D.wear)}</div><div class="card"><h3>${gs+1}／${GUIDE.length}　${k[0]}</h3><p>${k[1]}</p>${fig(FIG[k[2]])}</div><button class="primary" data-a="gnext">${gs<GUIDE.length-1?"下一步":"開始玩"}</button><button data-a="home">跳過</button>`;}
 };
 function render(){ if(view==="game"&&!G())view="home"; if(view==="game")S.use(G()); $.innerHTML=views[view](); }
 
 $.addEventListener("click",e=>{
  const b=e.target.closest("button[data-a]"); if(!b||busy)return;
  const a=b.dataset.a,i=b.dataset.i,g=G();
- if(a==="home"){ if(view==="about"){D.seenAbout=true;save();} go("home"); }
+ if(a==="home"){ if(view==="about"){const first=!D.seenAbout&&!D.records.length;D.seenAbout=true;save();if(first){gs=0;go("guide");return;}} go("home"); }
  else if(["about","teach","records","skins","settings","honor"].includes(a))go(a);
  else if(a==="seen"){D.seenVer=VER;save();render();}
  else if(a==="daily")openDaily();
@@ -778,8 +829,12 @@ $.addEventListener("click",e=>{
  else if(a==="slot"){slot=i;render();}
  else if(a==="wear"){D.wear[slot]=i;save();sfx("tap");render();}
  else if(a==="set"){Object.assign(D.wear,SETS[+i][1]);save();sfx("tap");render();}
+ else if(a==="export"){const code=backup();shareText=code;const manual=()=>{note="請長按上面的備份碼全選複製";render();};try{navigator.clipboard.writeText(code).then(()=>{note="備份碼已複製，請貼到備忘錄保存";render();},manual);}catch(e){manual();}}
+ else if(a==="import"){const ok=restore(document.getElementById("code").value);shareText="";note=ok?"匯入完成，紀錄已合併":"這串備份碼讀不出來，請確認有整串貼上";render();}
+ else if(a==="guide"){gs=0;go("guide");}
+ else if(a==="gnext"){if(gs<GUIDE.length-1){gs++;render();window.scrollTo(0,0);}else go("home");}
  else if(a==="toggle"){D[i]=!D[i];save();render();}
- else if(a==="cell"){sel=+i;hintSteps=null;msg="";sfx("tap");render();}
+ else if(a==="cell"){sel=+i;hintSteps=null;msg="";cheer="";sfx("tap");render();}
  else if(a==="num"){ if(sel<0||g.puz[sel]){msg="先點一個空格";render();} else place(sel,+i); }
  else if(a==="note"){noteMode=!noteMode;render();}
  else if(a==="check"){D.check=!D.check;msg="";save();render();}
@@ -797,6 +852,8 @@ document.addEventListener("keydown",e=>{
 setInterval(()=>{ if(view!=="game"||!G()||document.hidden||busy||paused)return; G().time++; const r=document.getElementById("right"); if(r)r.textContent=fmt(G().time); if(G().time%5===0)save(); },1000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&view==="game"&&G()&&G().comp&&!paused){G().leaves++;paused=true;render();}save();});
 window.addEventListener("pagehide",save);
+/* 離線遊玩：只在正式網址啟用 */
+try{if(location.protocol==="https:"&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 if(!D.seenAbout&&!D.records.length)D.seenVer=VER;
 view=D.seenAbout?"home":"about";
 render();

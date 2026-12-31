@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#EFDDBB">
-<title>🐻哥數獨 v2.11</title>
+<title>🐻哥數獨 v2.12</title>
 <meta name="description" content="可愛小熊風數獨：闖關、每日一題、變形數獨。免註冊，點開就能玩。"><meta property="og:type" content="website"><meta property="og:title" content="🐻哥數獨"><meta property="og:description" content="可愛小熊風數獨：闖關、每日一題、變形數獨。免註冊，點開就能玩。"><meta property="og:url" content="https://lunpei1112-max.github.io/bear-sudoku/"><meta property="og:image" content="https://lunpei1112-max.github.io/bear-sudoku/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -108,7 +108,7 @@ button.item.on{box-shadow:inset 0 0 0 3px #FFE9A8,0 0 0 3px #A87A14,0 3px 0 #8A6
 .tasks p{display:flex;justify-content:space-between;margin:0;gap:8px}.tasks p span{margin-left:auto;white-space:nowrap}.tasks p.ok{color:#2F6B1F;font-weight:700}
 .fest{text-align:center;margin:0;padding:8px;border-radius:12px;background:linear-gradient(160deg,#FFE3DC,#F4B0A4);color:#5A1410;font-weight:700}
 .buddy{display:flex;align-items:center;gap:8px;justify-content:center}.buddy svg{width:64px;height:59px;flex:none}.buddy .msg{margin:0;background:#FCF1D8;border:1px solid var(--gold);border-radius:14px;padding:8px 14px}.buddy.yay svg{animation:hop .5s ease-in-out 2}@keyframes hop{50%{transform:translateY(-10px) rotate(-8deg)}}
-textarea#code{width:100%;min-height:80px;box-sizing:border-box}.linkbtn{display:block;text-align:center;padding:14px;border-radius:16px;border:1px solid var(--gold);background:#F3DFB4;color:var(--ink)}
+textarea#code{width:100%;min-height:80px;box-sizing:border-box}.row .linkbtn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.row .linkbtn .ic{width:22px;height:22px;flex:none}.linkbtn{display:block;text-align:center;padding:14px;border-radius:16px;border:1px solid var(--gold);background:#F3DFB4;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.buddy.yay svg{animation:none}}
 </style>
 </head>
@@ -382,7 +382,7 @@ if(typeof module!=="undefined")module.exports=BANK;
 <script>
 "use strict";
 (function(){
-const S=Sudoku, L=S.LEVELS, VER="v2.11", DATE="2026-12-30", KEY="bearSudoku.v1";
+const S=Sudoku, L=S.LEVELS, VER="v2.12", DATE="2026-12-31", KEY="bearSudoku.v1";
 /* 道具：蜂蜜罐累積到門檻就解鎖（不扣除）。舊版已解鎖的門檻不變 */
 const C='stroke="#6E3F1E" stroke-width="2"';
 const paw='<ellipse cx="164" cy="158" rx="15" ry="12" fill="#C98A4F" stroke="#9A6432" stroke-width="2"/>';
@@ -479,7 +479,7 @@ function bear(w,label){
  return `<svg viewBox="0 -8 200 184" role="img" aria-label="${label||"小熊"}">${art("bg")}<circle cx="52" cy="42" r="28" fill="#B9773F"/><circle cx="148" cy="42" r="28" fill="#B9773F"/><circle cx="52" cy="42" r="14" fill="#F4B6A0"/><circle cx="148" cy="42" r="14" fill="#F4B6A0"/><ellipse cx="100" cy="94" rx="76" ry="70" fill="#C98A4F"/><ellipse cx="100" cy="118" rx="38" ry="30" fill="#FFE8C7"/><circle cx="70" cy="86" r="8" fill="#3B2415"/><circle cx="130" cy="86" r="8" fill="#3B2415"/><circle cx="73" cy="83" r="2.5" fill="#fff"/><circle cx="133" cy="83" r="2.5" fill="#fff"/><ellipse cx="100" cy="106" rx="12" ry="8" fill="#3B2415"/><path d="M100 114v10M86 126q14 12 28 0" stroke="#3B2415" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="112" rx="11" ry="7" fill="#F29C85"/><ellipse cx="154" cy="112" rx="11" ry="7" fill="#F29C85"/>${art("outfit")}${art("glasses")}${art("hat")}${art("hand")}</svg>`;
 }
 
-const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',cup:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a4 4 0 004 4M17 6h3v1a4 4 0 01-4 4M12 14v4M8 21h8"/>',swap:'<path d="M12 3l8 9-8 9-8-9z"/><path d="M12 8l3 4-3 4-3-4z"/>',crown:'<path d="M4 18l-1-11 5 4 4-7 4 7 5-4-1 11z"/>',book:'<path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',pot:'<path d="M6 8h12M7 8c-4 4-3 13 2 13h6c5 0 6-9 2-13M8 8V5h8v3M9 14c2 2 4-2 6 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',undo:'<path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10"/>',erase:'<path d="M4 16l10-11 7 7-8 8H8zM9 11l7 7M13 20h8"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',bulb:'<path d="M9 18h6M10 21h4M8 14a7 7 0 118 0c-1 1-1 2-1 2H9s0-1-1-2z"/>',paw:'<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="10" r="2"/>'};
+const IC={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',cup:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a4 4 0 004 4M17 6h3v1a4 4 0 01-4 4M12 14v4M8 21h8"/>',swap:'<path d="M12 3l8 9-8 9-8-9z"/><path d="M12 8l3 4-3 4-3-4z"/>',crown:'<path d="M4 18l-1-11 5 4 4-7 4 7 5-4-1 11z"/>',book:'<path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',pot:'<path d="M6 8h12M7 8c-4 4-3 13 2 13h6c5 0 6-9 2-13M8 8V5h8v3M9 14c2 2 4-2 6 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',undo:'<path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10"/>',erase:'<path d="M4 16l10-11 7 7-8 8H8zM9 11l7 7M13 20h8"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',bulb:'<path d="M9 18h6M10 21h4M8 14a7 7 0 118 0c-1 1-1 2-1 2H9s0-1-1-2z"/>',paw:'<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="10" r="2"/>'};
 /* 四個難度的熊：從寶寶到熊王，一看就知道 */
 function levelBear(i){
  const head=(fur,dark,ry)=>`<circle cx="30" cy="32" r="15" fill="${dark}"/><circle cx="90" cy="32" r="15" fill="${dark}"/><circle cx="30" cy="32" r="7" fill="#F4B6A0"/><circle cx="90" cy="32" r="7" fill="#F4B6A0"/><ellipse cx="60" cy="58" rx="40" ry="${ry}" fill="${fur}" stroke="${dark}" stroke-width="2"/><ellipse cx="60" cy="71" rx="19" ry="15" fill="#FFE8C7"/>`;
@@ -621,6 +621,11 @@ function openDaily(){
  setTimeout(()=>{const lvl=[2,0,1,1,2,2,3][new Date().getDay()];S.use();const p=S.generate(lvl,+d.replace(/-/g,""));
   D.cg[id]=newGame(p.puzzle,p.solution,{id,variant:"std",level:lvl});save();enter();},40);
 }
+const APPURL="https://lunpei1112-max.github.io/bear-sudoku/";
+/* 一鍵分享：叫出手機分享選單，貼到 LINE 會顯示熊哥預覽卡片 */
+function shareApp(){const copy=()=>share(APPURL);if(!navigator.share){copy();return;}
+ navigator.share({title:"🐻哥數獨",url:APPURL}).catch(e=>{if(!e||e.name!=="AbortError")copy();});}
+const shareBtn=()=>`<button class="c-teal" data-a="shareapp">${ic("share")}分享給朋友</button>`;
 function share(text){shareText=text;const done=()=>{msg="已複製，可以貼到 LINE 了";render();};
  const manual=()=>{msg="請長按下面的文字複製";render();};
  try{navigator.clipboard.writeText(text).then(done,manual);}catch(e){manual();}
@@ -729,8 +734,9 @@ const top=(title,right)=>`<div class="top"><button data-a="home">返回</button>
 const views={
  ask(){return `<div class="bearbox">${bear(D.wear)}</div><div class="card"><p>上一局還沒完成，開新局會放棄它。要開新局嗎？</p></div><button class="primary" data-a="resume">繼續上一局</button><button data-a="sure">放棄上一局，開新局</button>`;},
  home(){const g=D.game,news=D.seenVer!==VER;return `<h1>🐻哥數獨<small>${VER}</small></h1><div class="medal">${bear(D.wear,"🐻哥")}</div>
- <button class="about c-rose" data-a="about">${ic("paw")}先讀我：關於這個 App</button>
- ${news?`<div class="card"><b>v2.11 新功能</b><p>分享網址會顯示熊哥預覽卡片。匿名意見回饋、離線也能玩、紀錄可匯出匯入、🐻哥解題時會幫你加油、今日任務、節日限定道具、新手教學。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
+ <button class="about c-rose" data-a="about">${ic("info")}先讀我：關於這個 App</button>
+ <div class="row">${shareBtn()}<a class="linkbtn" href="${FORM}" target="_blank" rel="noopener">${ic("chat")}匿名意見回饋</a></div>${shareBox()}
+ ${news?`<div class="card"><b>v2.12 新功能</b><p>首頁新增「分享給朋友」與匿名意見回饋按鈕。分享網址會顯示熊哥預覽卡片。匿名意見回饋、離線也能玩、紀錄可匯出匯入、🐻哥解題時會幫你加油、今日任務、節日限定道具、新手教學。解題技巧關鍵字放大上色；蜂蜜罐、成績紀錄、設定分色。五個章節各有專屬漸層色。四個難度各有專屬熊熊、按鈕分色。蜂蜜罐道具擴充：帽子、眼鏡、服飾、手持、背景、棋盤、筆跡可自由混搭，還有推薦套裝，最高 500 罐。練功區每個難度 100 關；正式賽區、變形區各題型 100 題，都分 5 章；徽章改為看得出等級的歐式徽紋；15 招圖解技巧。原有紀錄都保留。</p><button data-a="seen">知道了</button></div>`:""}
  <button class="c-coral" data-a="daily">${ic("cal")}每日一題${D.daily[day(0)]?"（今天已完成）":""}${streak()?"・連續 "+streak()+" 天":""}</button>
  <div class="row"><button class="big c-navy" data-a="zone" data-i="std">${ic("cup")}正式賽區<span>標準高難度</span></button><button class="big c-teal" data-a="zone" data-i="var">${ic("swap")}變形區<span>對角線・不規則・奇偶</span></button></div>
  <button class="c-gold" data-a="honor">${ic("crown")}自律榮譽榜・${title()}</button>
@@ -784,7 +790,7 @@ const views={
   <h3>四種難度</h3><ul><li>幼熊：題目多，適合第一次玩。</li><li>小熊：逐格推理就能解。</li><li>大熊：需要排除法或數對。</li><li>熊王：題目更燒腦，推理步驟更多。</li></ul>
   <h3>各區怎麼玩</h3><ul><li>每日一題：同一天大家同一題，可用提示。</li><li>正式賽區：標準高難度。</li><li>變形區：對角線、不規則宮、奇偶。</li><li>正式賽區和變形區不給提示、不限時、記最速。切出畫面的那一次不列榮譽榜。</li><li>練功區：有提示；每個難度闖關 100 關，分 5 章依序前進。</li></ul><p>本遊戲題目為自製的比賽風格題，與世界數獨錦標賽官方無關。</p>
   <h3>隱私</h3><p>不需要帳號、不蒐集資料、沒有後端（您主動填寫的匿名回饋除外）。紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料、換手機或換瀏覽器前，請先匯出備份。</p>
-  <p>版本 ${VER}（${DATE}）</p></div><button class="primary" data-a="home">開始玩</button><button data-a="guide">看新手教學</button>${feedback()}`;},
+  <p>版本 ${VER}（${DATE}）</p></div><button class="primary" data-a="home">開始玩</button><button data-a="guide">看新手教學</button>${shareBtn()}${shareBox()}${feedback()}`;},
  teach(){return top("解題技巧")+`<div class="card"><p><span class="key" style="background:#E9B640"></span>金色：關鍵格　<span class="key" style="background:#CFDDAE"></span>綠色：判斷依據　<span class="key" style="background:#F2C2B3"></span>紅色：可以刪掉</p></div>`+TEACH.map(([lv,l])=>`<div class="divider serif">${lv}</div>`+l.map((t,k)=>`<div class="card tech t-${t[2]}" data-g="${lv}"><h3>${ic("paw")}${t[0]}</h3><p>${mark(t[1],t[2])}</p>${fig(FIG[t[2]])}</div>`).join("")).join("")+`<button class="primary" data-a="cubgo">去幼熊練習</button>`;},
  records(){const best=L.map((l,i)=>{const r=D.records.filter(x=>x.l===i);return `<p class="rec r${i}">${l.name}：過關 ${r.length} 次，最快 ${r.length?fmt(Math.min(...r.map(x=>x.t))):"尚無"}</p>`;}).join("");
   return top("成績紀錄")+`<div class="card">${best}</div><div class="card">${D.records.length?D.records.slice(0,30).map(r=>`<p class="rec ${r.l===undefined?"rc":"r"+r.l}">${r.d}　${r.n||L[r.l].name+(r.s?"第 "+r.s+" 關":"隨機題")}　${fmt(r.t)}　提示 ${r.h}</p>`).join(""):"<p>還沒有紀錄，去解第一題吧。</p>"}</div>`;},
@@ -818,6 +824,7 @@ $.addEventListener("click",e=>{
  else if(a==="agree"){D.pledge=true;save();openComp(pending[0],pending[1]);}
  else if(a==="unpause"){paused=false;render();}
  else if(a==="notesclr"){push();g.notes=new Array(81).fill(0);save();render();}
+ else if(a==="shareapp")shareApp();
  else if(a==="sharewin")share(`🐻哥數獨｜${win.name}\n用時 ${fmt(win.time)}${win.comp?(win.clean?"（清白成績）":""):"・提示 "+win.hints+" 次"}\n換你挑戰！`);
  else if(a==="sharehonor")share(`🐻哥數獨｜我的稱號：${title()}\n清白解出 ${solvedN()} 題・每日一題連續 ${streak()} 天\n敢來比嗎？`);
  else if(a==="chap"){chap=+i;render();}
